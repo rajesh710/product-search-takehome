@@ -91,8 +91,11 @@ How the result was checked:
 - The Spring wiring, MongoDB queries and integration tests were written without being executed by the AI
   (its sandbox could not download Maven dependencies), so they were checked by running locally:
 
-  - [ ] `mvn test` passes
-  - [ ] app runs against compose MongoDB; query plan shows `IXSCAN`, no `SORT`
+  - [x] `mvn test` passes (60 tests, JDK 21)
+  - [x] `npm test` passes (15 tests)
+  - [x] app runs against a local MongoDB and seeds 50,007 products; for a category + prefix search the query
+        plan is `LIMIT` → `FETCH` → `IXSCAN` on `active_category_nameKey_id`, with no `SORT` stage
+  - [x] the UI loads the seeded catalogue in the browser (47,473 active products, ordered by name)
   - [ ] searched, paged, filtered and invalid-input cases tried by hand in the UI
 
 Not covered: login/roles, the hide/unhide admin feature, Playwright browser tests, the benchmark script and
